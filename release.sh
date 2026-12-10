@@ -18,8 +18,14 @@ ZIP="$FEED_DIR/$ZIP_NAME"
 
 mkdir -p "$FEED_DIR"
 
-echo "==> [1/5] 重建 $VERSION (build $BUILD)"
-APP_VERSION="$VERSION" APP_BUILD="$BUILD" "$BASE/build.sh" | tail -4
+if [ "${SKIP_BUILD:-0}" = "1" ]; then
+  echo "==> [1/5] 跳过重建（SKIP_BUILD=1，复用 out/ 中已有产物）"
+  [ -x "$APP/Contents/MacOS/Compositor" ] || { echo "❌ out/ 中无可执行文件，无法跳过编译"; exit 1; }
+  echo "    现有产物版本：$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist" 2>/dev/null) / build $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Contents/Info.plist" 2>/dev/null)"
+else
+  echo "==> [1/5] 重建 $VERSION (build $BUILD)"
+  APP_VERSION="$VERSION" APP_BUILD="$BUILD" "$BASE/build.sh" | tail -4
+fi
 
 echo "==> [2/5] 打包 zip"
 rm -f "$ZIP"
