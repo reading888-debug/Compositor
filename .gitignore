@@ -1,31 +1,12 @@
-# Build output
-dist/
+# 构建产物与第三方二进制
+out/
 build/
-DerivedData/
-*.xcarchive
-*.dmg
+thirdparty/
+upstream-cache/
 
-# Xcode per-user state
-xcuserdata/
-*.xcuserstate
+# 日志与备份
+*.log
+*.bak
 
-# macOS
+# 系统
 .DS_Store
-
-# Signing material and secrets — never commit
-*.p12
-*.p8
-*.cer
-*.certSigningRequest
-.env
-
-# Claude Code settings personal to this machine
-.claude/settings.local.json
-BUILD_PLAN.md
-
-# Local HDR plans and agent handoffs: HDR_FULL_PLAN.md, HDR_EDITING_PLAN.md, HDR_LIGHT_PLAN.md
-/HDR_*.md
-
-# Local depth-model plan, and the results it brings back (models, depth maps, reports)
-/DEPTH_MODEL_PLAN.md
-/depth-model-results/

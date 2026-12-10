@@ -103,7 +103,13 @@ struct SliderTrackView: View {
         let shape = RoundedRectangle(cornerRadius: SliderGeometry.knobSize.width / 2, style: .continuous)
         return Group {
             if grab != nil {
-                shape.fill(.clear).glassEffect(.clear, in: shape)
+                if #available(macOS 26.0, *) {
+                    shape.fill(.clear).glassEffect(.clear, in: shape)
+                } else {
+                    // macOS 15 无 Liquid Glass：以半透明填充替代，保留「被抓住」的视觉反馈。
+                    shape.fill(Color(white: 0.92).opacity(0.75))
+                        .shadow(color: .black.opacity(0.35), radius: 1, y: 0.5)
+                }
             } else {
                 shape.fill(Color(white: 0.92))
                     .shadow(color: .black.opacity(0.35), radius: 1, y: 0.5)
