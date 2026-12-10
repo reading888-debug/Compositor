@@ -105,6 +105,7 @@ d.update({
     'NSPrincipalClass': 'NSApplication',
     'NSHighResolutionCapable': True,
     'CFBundleIconFile': 'AppIcon',
+    'CFBundleLocalizations': ['en', 'zh-Hans'],
     'LSApplicationCategoryType': 'public.app-category.graphics-design',
     'SUPublicEDKey': '2p21TDSmJF2YS+JZnxPmZ1WKqbsc5XUr2FcGysFZ05Y=',
     'SUFeedURL': 'file://' + feed + '/appcast.xml',
@@ -118,6 +119,14 @@ PY
 # ---------- 4. 资源 ----------
 echo "==> [4/5] 拷贝资源"
 cp "$SRC/Compositor/Resources/"*.bin "$APP/Contents/Resources/" 2>/dev/null || echo "    (无 .bin 资源)"
+# 中文本地化（zh-Hans.lproj/Localizable.strings）—— SwiftUI 的 Text/Button/Label
+# 字面量本身就是 LocalizedStringKey，bundle 内放对应语言即可生效，无需改源码
+if [ -d "$SRC/zh-Hans.lproj" ]; then
+  cp -R "$SRC/zh-Hans.lproj" "$APP/Contents/Resources/"
+  _ZH_N=$(grep -c ' = ' "$SRC/zh-Hans.lproj/Localizable.strings" 2>/dev/null || echo 0)
+  echo "    中文本地化已打包（${_ZH_N} 条）"
+fi
+
 # 应用图标：无 actool 时用 iconutil 从 xcassets 的 PNG 手工合成 .icns
 ICONSET="$SRC/Compositor/Assets.xcassets/AppIcon.appiconset"
 if [ -d "$ICONSET" ]; then
