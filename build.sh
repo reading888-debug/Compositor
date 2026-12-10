@@ -8,7 +8,8 @@
 set -euo pipefail
 
 BASE="$(cd "$(dirname "$0")" && pwd)"
-SRC="$BASE"
+# 源码根自适应：本仓库若把上游放在 src/ 子目录就用它，否则视为仓库根（fork 结构）
+if [ -d "$BASE/src/Compositor" ]; then SRC="$BASE/src"; else SRC="$BASE"; fi
 SDK=/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk
 OBJ="$BASE/build/obj"
 APP="$BASE/out/Compositor.app"
@@ -16,8 +17,11 @@ TARGET=x86_64-apple-macos15.6
 BUNDLE_ID=com.wonderassembly.compositor
 SWIFT_OPT="${SWIFT_OPT:--Onone}"
 C_OPT="${C_OPT:--O2}"
-APP_VERSION="${APP_VERSION:-1.9.2-intel}"
-APP_BUILD="${APP_BUILD:-88}"
+# 版本号默认取自本仓库内上游的 MARKETING_VERSION，避免源码升级后版本号与产物不一致
+_UP_VER=$(grep -m1 'MARKETING_VERSION = ' "$SRC/Compositor.xcodeproj/project.pbxproj" 2>/dev/null \
+          | sed 's/.*= \(.*\);/\1/' | tr -d ' ')
+APP_VERSION="${APP_VERSION:-${_UP_VER:-1.9.2}-intel}"
+APP_BUILD="${APP_BUILD:-$(date +%y%m%d%H)}"
 FEED_DIR="/Users/deanzhao/Library/Containers/com.wonderassembly.compositor/Data/Library/CompositorIntelUpdates"
 
 echo "==> SDK: $SDK"
