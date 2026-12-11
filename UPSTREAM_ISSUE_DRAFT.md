@@ -1,4 +1,10 @@
-# Draft — upstream issue / PR comment (not yet posted)
+# Posted — upstream comment on issue #340
+
+**Status**: ✅ Posted 2026-12-11 13:34 (GMT+8)
+**URL**: https://github.com/robbietilton/Compositor/issues/340#issuecomment-7611115204
+**Comment ID**: 7611115204
+
+*The text below is the exact comment as published.*
 
 **Suggested title**
 `Simplified Chinese localization: resource-only, 522 strings, no Swift changes`
@@ -7,7 +13,7 @@
 
 ---
 
-Hi Robbie,
+Dear Robbie,
 
 First, thanks for open-sourcing Compositor — the Photoshop-compatible layer model is what
 made it usable for me on day one.
